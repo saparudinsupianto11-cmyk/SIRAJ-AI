@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>SIRAJ AI — Asisten Islami</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">س</div><div><strong>SIRAJ AI</strong><small>Teman belajar Islam</small></div></div>
+      <button id="newChatBtn" class="new-chat">＋ Percakapan baru</button>
+      <div class="side-label">RIWAYAT</div>
+      <nav id="chatList" class="chat-list"><p class="muted">Masuk untuk melihat riwayat.</p></nav>
+      <div class="sidebar-bottom">
+        <button id="donationBtn" class="side-link">♡ Donasi</button>
+        <button id="aboutBtn" class="side-link">ⓘ Tentang SIRAJ AI</button>
+        <div id="accountArea" class="account-area">
+          <span id="accountLabel">Belum masuk</span>
+          <button id="authOpenBtn" class="small-button">Masuk</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="mobile-menu" aria-label="Buka menu">☰</button>
+        <div><strong>SIRAJ AI</strong><span class="online-dot"></span></div>
+        <span class="top-note">Jawaban informatif · tetap verifikasi</span>
+      </header>
+
+      <section id="welcome" class="welcome">
+        <div class="welcome-icon">☪</div>
+        <p class="eyebrow">ASSISTEN ISLAMI DIGITAL</p>
+        <h1>Assalamu’alaikum!</h1>
+        <p class="welcome-copy">Apa yang ingin Anda pelajari hari ini?</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Jelaskan rukun iman dengan bahasa sederhana.">Jelaskan rukun iman</button>
+          <button class="suggestion" data-prompt="Bantu saya memahami makna dan kandungan Surah Al-Fatihah.">Makna Surah Al-Fatihah</button>
+          <button class="suggestion" data-prompt="Buatkan jadwal belajar membaca Al-Qur’an selama 7 hari.">Jadwal belajar Al-Qur’an</button>
+          <button class="suggestion" data-prompt="Apa adab menuntut ilmu dalam Islam? Sertakan dalil yang relevan.">Adab menuntut ilmu</button>
+        </div>
+      </section>
+
+      <section id="conversation" class="conversation hidden" aria-live="polite"></section>
+      <div class="composer-wrap">
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" rows="1" maxlength="6000" placeholder="Tulis pertanyaan Anda..." aria-label="Pesan"></textarea>
+          <button id="sendBtn" type="submit" aria-label="Kirim pesan">➤</button>
+        </form>
+        <p class="disclaimer">SIRAJ AI adalah alat bantu belajar, bukan pengganti fatwa ulama. Periksa kembali dalil dan rujukan.</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-card">
+      <button class="modal-close" data-close="authModal" aria-label="Tutup">×</button>
+      <p class="eyebrow">AKUN SIRAJ AI</p><h2 id="authTitle">Masuk atau daftar</h2>
+      <p class="muted">Gunakan email untuk menyimpan percakapan Anda.</p>
+      <form id="authForm">
+        <label for="emailInput">Email</label><input id="emailInput" type="email" autocomplete="email" required placeholder="nama@email.com">
+        <label for="passwordInput">Kata sandi</label><input id="passwordInput" type="password" autocomplete="current-password" minlength="6" required placeholder="Minimal 6 karakter">
+        <div class="auth-actions"><button type="submit" id="loginBtn" class="primary">Masuk</button><button type="button" id="signupBtn" class="secondary">Daftar</button></div>
+      </form>
+      <p id="authMessage" class="status-message"></p>
+    </div>
+  </div>
+
+  <div id="infoModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" data-close="infoModal" aria-label="Tutup">×</button>
+      <p class="eyebrow" id="infoEyebrow">SIRAJ AI</p><h2 id="infoTitle">Tentang SIRAJ AI</h2>
+      <div id="infoBody" class="info-body"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
