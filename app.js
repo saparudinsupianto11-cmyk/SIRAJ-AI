@@ -1,7 +1,7 @@
 /* SIRAJ AI client
    Isi URL dan anon key Supabase di bawah. Jangan pernah menaruh service_role key di browser.
 */
-const SUPABASE_URL = "https://erqzbmurwjqaqdqvocpu.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://erqzbmurwjqaqdqvocpu.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_2FaHWFGd3C6ACuKLP8cdTg_WbcWDQSN";
 const AI_ENDPOINT = "/api/chat"; // Cloudflare Worker/Pages Function yang memanggil model AI di server.
 
